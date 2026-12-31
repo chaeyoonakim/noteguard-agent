@@ -11,7 +11,7 @@
 | Field | Value |
 |---|---|
 | Description | De-identification gate + LangGraph agent that detects/removes PII from NHS clinical notes before any LLM sees them, then grounds a discharge summary in public NICE/NHS guidance |
-| Type | Hybrid pipeline — pure-Python rule recognisers + Microsoft Presidio (spaCy NER, `en_core_web_md`, shipped in the deployed image); Gemini 2.5 Flash as the agent model; Tavily for public-guidance retrieval |
+| Type | Hybrid pipeline — pure-Python rule recognisers + Microsoft Presidio (spaCy NER, `en_core_web_md`, shipped in the deployed image); Gemini 3.5 Flash-Lite as the agent model; Tavily for public-guidance retrieval |
 | Developer | Chaeyoon Kim — {Tech: Europe} London AI Hackathon |
 | Status / version | Prototype · v1.0.0 |
 | Repository | github.com/chaeyoonyunakim/noteguard-agent |
@@ -27,7 +27,7 @@ NoteGuard is a **trust layer** for clinical AI. It:
 
 1. **De-identifies** free-text NHS clinical notes inside the Trust using rule-based recognisers (NHS number, GMC/NMC, DOB, postcode, email, phone) and a Presidio + spaCy NER detector (`en_core_web_md`, shipped in the deployed image; degrades to a no-op stub if absent) that catches free-text patient/clinician names with no vault entry.
 2. **Asserts clean** — raises `ValueError` if any known identifier survives, hard-blocking the model boundary.
-3. Passes de-identified text to a **LangGraph ReAct agent** (Gemini 2.5 Flash) that drafts a compact eDischarge summary grounded in NICE/NHS guidance retrieved via Tavily.
+3. Passes de-identified text to a **LangGraph ReAct agent** (Gemini 3.5 Flash-Lite) that drafts a compact eDischarge summary grounded in NICE/NHS guidance retrieved via Tavily.
 4. **Re-identifies** the summary for the clinician — the model never sees or writes a real name.
 5. **Audits the de-identification** — a vault-independent `scan_pii` pass flags any residual PII the model still saw (incl. free-text names the vault missed), plus orphaned surrogate tokens for reversibility. The trust panel reports only this; it carries no answer-quality metrics.
 
@@ -113,7 +113,7 @@ The Presidio NER (spaCy `en_core_web_md`) is trained largely on Western/English 
 
 | Component | Role in NoteGuard |
 |---|---|
-| **Google Gemini 2.5 Flash** | Agent model — drafts the eDischarge summary from de-identified text |
+| **Google Gemini 3.5 Flash-Lite** | Agent model — drafts the eDischarge summary from de-identified text |
 | **Tavily** | Public-guidance search — NICE/NHS sources only; never receives patient text |
 | LangGraph | Agent orchestration |
 | LangSmith | Tracing and evaluation |

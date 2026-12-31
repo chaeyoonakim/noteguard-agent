@@ -81,7 +81,7 @@ In addition to `messages`, the graph state carries:
 | Endpoint | Method | Description |
 |---|---|---|
 | `/` | GET | Serves `app/static/index.html` — the clinician web UI. |
-| `/health` | GET | Liveness probe; no API keys required. Returns `notes_loaded` count. |
+| `/health` | GET | Liveness probe; no API keys required. Returns `notes_loaded` count and the active `model` id. |
 | `/samples` | GET | Paginated list of synthetic notes; supports `q`, `note_type`, `limit`, `offset`. |
 | `/sample/random` | GET | One random synthetic note. |
 | `/sample/{clinical_note_id}` | GET | Full note by ID (used by the note-picker modal). |
@@ -141,7 +141,7 @@ names the vault/NER passes missed, so a pasted note with no ground truth is stil
 
 | Concern | Service | Notes |
 |---|---|---|
-| Reasoning | Google Gemini | `google_genai:gemini-2.5-flash` (configurable via `NOTEGUARD_MODEL`). |
+| Reasoning | Google Gemini | `google_genai:gemini-3.5-flash-lite` (configurable via `NOTEGUARD_MODEL`). |
 | Grounding | Tavily | Public NICE/NHS guidance only — patient text never sent. |
 | Observability | LangSmith | Auto-traces when `LANGSMITH_TRACING=true`. |
 

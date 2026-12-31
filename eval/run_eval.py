@@ -22,6 +22,7 @@ from langchain.chat_models import init_chat_model
 from langchain_core.messages import HumanMessage
 from langsmith import Client
 
+from agent.config import model_id
 from agent.graph import build_graph
 from src.deid import NoteGuard
 
@@ -70,7 +71,7 @@ def zero_phi_to_model(inputs: dict, outputs: dict) -> dict:
 
 def faithfulness(inputs: dict, outputs: dict) -> dict:
     global _judge
-    _judge = _judge or init_chat_model("google_genai:gemini-2.5-flash")
+    _judge = _judge or init_chat_model(model_id())
     prompt = (
         f"NOTE:\n{inputs['note']}\n\nSUMMARY:\n{outputs['clinician_answer']}\n\n"
         "Is every clinical claim in SUMMARY supported by NOTE? "
