@@ -541,12 +541,21 @@ async function generate() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ note, question: 'Draft an NHS eDischarge summary.', person_id: currentPersonId || undefined })
     });
-    if (!resp.ok) {
-      const err = await resp.json().catch(() => ({}));
-      alert('Error ' + resp.status + ': ' + (err.detail || resp.statusText));
+    // Read as text first: a proxy or a restarting host can answer with an HTML page.
+    const raw = await resp.text();
+    let data = null;
+    try { data = JSON.parse(raw); } catch (_) { /* not JSON — handled below */ }
+    if (!data) {
+      alert('The server sent an unexpected reply (HTTP ' + resp.status + ') instead of a summary. '
+        + 'It may be restarting or the request may have timed out. Please try again in a moment.');
       return;
     }
-    result = await resp.json();
+    if (!resp.ok) {
+      const detail = typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail);
+      alert('Error ' + resp.status + ': ' + (detail || resp.statusText));
+      return;
+    }
+    result = data;
 
     // Switch left pane to rendered note
     document.getElementById('inputArea').style.display = 'none';

@@ -4,6 +4,30 @@ All notable changes to this project are documented here. The format is based
 on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.5] - 2026-12-31
+
+### Changed
+
+- **Default model is now `gemini-3.5-flash-lite`.** Google retired `gemini-2.5-flash` on the
+  Gemini API on 2026-12-01 and reroutes requests for it to this model. Naming it directly
+  lets `langchain-google-genai` apply its Gemini 3 handling (e.g. thought signatures on
+  tool calls). The default lives in `agent/config.py`; the eval judge now follows
+  `NOTEGUARD_MODEL` too instead of a hardcoded id.
+- **Dependency ranges.** `langchain-google-genai>=4.4.4,<5`; `langgraph`, `langchain` and
+  `langchain-tavily` are capped below their next major version.
+- `GET /health` reports the active `model` id.
+- **Deploy target** is now the Space `chaeyoonakim/noteguard-agent`, following the Hugging Face
+  account rename; the maintainer contact in `docs/report.md` is updated to match.
+
+### Fixed
+
+- **Cryptic `Unexpected token '<'` on Generate.** The UI now explains when the server replies
+  with something other than JSON, showing the HTTP status.
+
+### Added
+
+- `tests/test_graph.py` — runs the whole graph with a fake model and search tool (no keys).
+
 ## [1.2.4] - 2026-06-30
 
 ### Fixed

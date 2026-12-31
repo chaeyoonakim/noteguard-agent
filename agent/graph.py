@@ -16,8 +16,6 @@ versions differ, adjust the two prebuilt imports and the create_react_agent call
 
 from __future__ import annotations
 
-import os
-
 from dotenv import load_dotenv
 
 load_dotenv(override=True)  # pick up .env before any os.getenv / API-key validation
@@ -33,6 +31,8 @@ except ImportError:  # older package name
     from langchain_community.tools.tavily_search import TavilySearchResults as TavilySearch
 
 from src.deid import NoteGuard
+
+from agent.config import model_id
 
 SYSTEM = """\
 You are a clinical documentation assistant for NHS clinicians.
@@ -94,7 +94,7 @@ class State(MessagesState):
 
 
 def build_graph(known: dict | None = None):
-    model = init_chat_model(os.getenv("NOTEGUARD_MODEL", "google_genai:gemini-2.5-flash"))
+    model = init_chat_model(model_id())
     tools = [TavilySearch(max_results=3)]
     react = create_react_agent(model, tools, prompt=SYSTEM)
 

@@ -48,7 +48,7 @@ components that actually ship in the deployed Space (see `CHANGELOG.md`).
   then open: https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
 - Evals: `python -m eval.run_eval`
 - Deploy: push to `main` → `.github/workflows/deploy-hf.yml` mirrors it onto the HF
-  Space `chaeyoona/noteguard-agent` (needs `HF_TOKEN` repo secret); HF rebuilds from
+  Space `chaeyoonakim/noteguard-agent` (needs `HF_TOKEN` repo secret); HF rebuilds from
   `Dockerfile` (Docker SDK, `app_port: 7860`).
 - Env: copy `.env.example` → `.env`; fill `GOOGLE_API_KEY`, `TAVILY_API_KEY`,
   `LANGSMITH_API_KEY`; set `LANGSMITH_TRACING=true`.
@@ -67,7 +67,7 @@ measured against ground truth. Dataset has mojibake — `_fix_mojibake` handles 
 ## Conventions
 - Python 3.10+. Keep `src/deid.py` std-lib only.
 - Verify/round any number shown in the demo.
-- Model id lives in `NOTEGUARD_MODEL` (default `google_genai:gemini-2.5-flash`).
+- Model id lives in `NOTEGUARD_MODEL` (default `google_genai:gemini-3.5-flash-lite`, set in `agent/config.py`).
 - Versions drift: if a `langgraph`/`langsmith`/`create_react_agent` import fails,
   adjust to the installed version rather than pinning blindly.
 - `src/__init__.py` exports only `NoteGuard`, `DeidResult`, `load_known_from_csv`.

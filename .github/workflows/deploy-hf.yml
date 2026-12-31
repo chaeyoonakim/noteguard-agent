@@ -1,6 +1,6 @@
 name: Deploy to Hugging Face Space
 
-# Deploys main to the Hugging Face Space (chaeyoona/noteguard-agent), which then
+# Deploys main to the Hugging Face Space (chaeyoonakim/noteguard-agent), which then
 # rebuilds the Docker image from the Dockerfile and serves it on port 7860.
 # Requires an `HF_TOKEN` repository secret (a write-scoped Hugging Face access token).
 
@@ -43,5 +43,5 @@ jobs:
           git add -A
           git commit -q -m "Deploy ${GITHUB_SHA} from ${GITHUB_REF_NAME}"
           git push --force \
-            "https://chaeyoona:${HF_TOKEN}@huggingface.co/spaces/chaeyoona/noteguard-agent.git" \
+            "https://chaeyoonakim:${HF_TOKEN}@huggingface.co/spaces/chaeyoonakim/noteguard-agent.git" \
             deploy:main

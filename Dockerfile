@@ -9,10 +9,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends gcc && rm -rf /
 RUN pip install --no-cache-dir \
     "fastapi>=0.109.0" \
     "uvicorn[standard]>=0.27.0" \
-    "langgraph>=0.2.0" \
-    "langchain>=0.3.0" \
-    "langchain-google-genai>=2.0.0" \
-    "langchain-tavily>=0.1.0" \
+    "langgraph>=0.2.0,<2" \
+    "langchain>=0.3.0,<2" \
+    "langchain-google-genai>=4.4.4,<5" \
+    "langchain-tavily>=0.1.0,<1" \
     "langsmith>=0.1.0" \
     "python-dotenv>=1.0.0" \
     "huggingface_hub>=0.20.0" \

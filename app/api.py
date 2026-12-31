@@ -2,7 +2,7 @@
 
 Exposes:
   GET  /              -> index.html (clinician web UI)
-  GET  /health        -> {"status": "ok"}
+  GET  /health        -> {"status": "ok", "notes_loaded": n, "model": id}
   GET  /samples       -> paginated list of synthetic notes (requires data/ dir)
   GET  /sample/random -> one random synthetic note
   GET  /sample/{id}   -> full note by clinical_note_id
@@ -26,6 +26,7 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
+from agent.config import model_id
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -36,7 +37,7 @@ from src.deid import NoteGuard, load_known_from_csv
 STATIC_DIR = Path(__file__).parent / "static"
 _DATA_DIR = Path(__file__).parent.parent / "data"
 
-app = FastAPI(title="NoteGuard API", version="1.2.4")
+app = FastAPI(title="NoteGuard API", version="1.2.5")
 
 # ---------------------------------------------------------------------------
 # Dataset — loaded once at startup; degrades gracefully when data/ is absent
@@ -156,7 +157,7 @@ def index():
 @app.get("/health")
 def health():
     """Liveness probe — no API keys required."""
-    return {"status": "ok", "notes_loaded": len(_NOTES)}
+    return {"status": "ok", "notes_loaded": len(_NOTES), "model": model_id()}
 
 
 @app.get("/samples", response_model=SamplesResponse)
