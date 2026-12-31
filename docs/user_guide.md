@@ -10,7 +10,7 @@
 ## Installation
 
 ```bash
-git clone https://github.com/chaeyoonyunakim/noteguard-agent.git
+git clone https://github.com/chaeyoonakim/noteguard-agent.git
 cd noteguard-agent
 
 python -m venv .venv

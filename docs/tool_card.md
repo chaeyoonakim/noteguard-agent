@@ -14,7 +14,7 @@
 | Type | Hybrid pipeline — pure-Python rule recognisers + Microsoft Presidio (spaCy NER, `en_core_web_md`, shipped in the deployed image); Gemini 3.5 Flash-Lite as the agent model; Tavily for public-guidance retrieval |
 | Developer | Chaeyoon Kim — {Tech: Europe} London AI Hackathon |
 | Status / version | Prototype · v1.0.0 |
-| Repository | github.com/chaeyoonyunakim/noteguard-agent |
+| Repository | github.com/chaeyoonakim/noteguard-agent |
 
 > Documented as a **tool card**, not a model card. NoteGuard does not train a model.
 > A gov.uk Algorithmic Transparency Recording Standard (ATRS) record is in [`report.md`](report.md).

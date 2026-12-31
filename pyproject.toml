@@ -39,7 +39,7 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/chaeyoonyunakim/noteguard-agent"
+Homepage = "https://github.com/chaeyoonakim/noteguard-agent"
 
 [tool.setuptools.packages.find]
 where = ["."]
