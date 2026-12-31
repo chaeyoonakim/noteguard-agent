@@ -9,7 +9,7 @@ pinned: false
 ---
 
 [![status: experimental](https://github.com/GIScience/badges/raw/master/status/experimental.svg)](https://github.com/GIScience/badges#experimental)
-[![CI](https://github.com/chaeyoonyunakim/noteguard-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/chaeyoonyunakim/noteguard-agent/actions/workflows/ci.yml)
+[![CI](https://github.com/chaeyoonakim/noteguard-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/chaeyoonakim/noteguard-agent/actions/workflows/ci.yml)
 [![RAP level: Gold](https://img.shields.io/badge/RAP-Gold-ffd700)](https://nhsdigital.github.io/rap-community-of-practice/introduction_to_RAP/levels_of_RAP/)
 [![code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000)](https://github.com/astral-sh/ruff)
 
@@ -58,7 +58,7 @@ receive anything — the model structurally cannot leak what it never saw.
 
 ```bash
 # 1. Clone and create environment
-git clone https://github.com/chaeyoonyunakim/noteguard-agent.git
+git clone https://github.com/chaeyoonakim/noteguard-agent.git
 cd noteguard-agent
 python -m venv .venv
 .venv\Scripts\activate          # Windows
