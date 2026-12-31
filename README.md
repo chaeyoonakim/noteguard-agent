@@ -209,7 +209,7 @@ free-text patient/clinician names with no vault entry are de-identified; set
 - `LANGSMITH_API_KEY` (optional — enables tracing)
 
 **Auto-deploy:** [`.github/workflows/deploy-hf.yml`](.github/workflows/deploy-hf.yml)
-pushes a fresh snapshot of `main` onto the Space (`chaeyoona/noteguard-agent`) on
+pushes a fresh snapshot of `main` onto the Space (`chaeyoonakim/noteguard-agent`) on
 every push, which triggers a Docker rebuild. (A snapshot — a single orphan commit —
 is used so historical binary blobs that HF's git backend rejects are never sent.)
 It needs an `HF_TOKEN` repository secret — a write-scoped

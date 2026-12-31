@@ -13,7 +13,7 @@
 - **Name:** NoteGuard — NHS clinical-note de-identification and discharge-summary agent
 - **Description:** Detects and removes patient/clinician PII from free-text NHS clinical notes *inside* a Trust before any LLM sees them. Passes de-identified text to a LangGraph ReAct agent (Gemini 3.5 Flash-Lite) that drafts a compact eDischarge summary grounded in public NICE/NHS guidance (Tavily). Combines pure-Python rule recognisers with a Presidio/spaCy NER layer (`en_core_web_md`, shipped in the deployed image; graceful no-op fallback). No model is trained.
 - **Website / repository:** https://github.com/chaeyoonyunakim/noteguard-agent
-- **Contact:** via GitHub issues (maintainer **@chaeyoonyunakim**)
+- **Contact:** via GitHub issues (maintainer **@chaeyoonakim**)
 
 ---
 

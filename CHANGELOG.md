@@ -16,6 +16,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Dependency ranges.** `langchain-google-genai>=4.4.4,<5`; `langgraph`, `langchain` and
   `langchain-tavily` are capped below their next major version.
 - `GET /health` reports the active `model` id.
+- **Deploy target** is now the Space `chaeyoonakim/noteguard-agent`, following the Hugging Face
+  account rename; the maintainer contact in `docs/report.md` is updated to match.
 
 ### Fixed
 
